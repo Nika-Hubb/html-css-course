@@ -1,0 +1,296 @@
+/* --- გლობალური სტილი --- */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0a;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* --- Toolbar --- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  background-color: #111;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.7);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  flex-shrink: 0;
+}
+
+.spacer-left { flex: 2; }
+.spacer-right { flex: 1; }
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-right: 55px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00ffff;
+  text-shadow: 0 0 12px #00ffff, 0 0 20px #ff00ff;
+}
+
+/* --- Search Bar Centered & Without Button --- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: #1a1a1a;
+  border-radius: 25px;
+  padding: 4px 12px;
+  box-shadow: 0 0 8px rgba(0,255,255,0.3);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.search-bar input {
+  width: 150px;
+  padding: 6px 30px 6px 12px;
+  font-size: 0.9rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  border-radius: 25px;
+}
+
+.search-bar input::placeholder {
+  color: #888;
+}
+
+.search-bar::after {
+  content: "\f002"; /* FontAwesome search icon */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 12px;
+  color: #888;
+  pointer-events: none;
+}
+
+.search-bar button { display: none; }
+
+/* --- Hamburger Menu for Mobile --- */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* --- Main Sections Centered --- */
+main, section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* ჰორიზონტალური ცენტრი */
+  justify-content: center;  /* ვერტიკალური ცენტრი */
+  text-align: center;
+  min-height: 100vh;        /* ეკრანის სრული სიმაღლე */
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* --- Titles & Text --- */
+h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00ffff; }
+  to { text-shadow: 0 0 25px #ff00ff; }
+}
+
+p {
+  font-size: 1.2rem;
+  color: #ccc;
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+/* --- Highlight Cards --- */
+.sample-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.highlight-card {
+  width: 250px;
+  background: linear-gradient(145deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+  border: 2px solid #00ffff;
+  border-radius: 20px;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.highlight-card h2 {
+  font-size: 1.3rem;
+  margin: 8px 0;
+}
+
+.highlight-card p {
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.highlight-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,255,255,0.5), 0 0 30px #ff00ff;
+}
+
+/* --- Content & Blog Sections --- */
+section#second-section { background:#111; }
+section#third-section  { background:#222; }
+
+/* --- Contact Section --- */
+section#fourth-section { background:#111; padding:80px 20px; }
+.contact-header { font-size:2rem; color:#fff; }
+
+.questions-section {
+  margin-top:40px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+  flex-wrap:wrap;
+}
+
+.questions-section a,
+.questions-section span {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:1.1rem;
+  color:#ccc;
+  text-decoration:none;
+  transition: all 0.3s ease;
+}
+
+.questions-section a:hover,
+.questions-section span:hover {
+  color:#fff;
+}
+
+.questions-section a i,
+.questions-section span i {
+  transition: all 0.3s ease;
+}
+
+.questions-section a:hover i,
+.questions-section span:hover i {
+  color:#00ffff;
+  text-shadow: 0 0 8px #00ffff, 0 0 15px #00ffff;
+}
+
+/* --- Game Reviews Section --- */
+#game-reviews-section { display: none; }
+#game-reviews-section.fade-in {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(50px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.reviews-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.review-card {
+  background: #111;
+  width: 220px;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 0 10px #00ffff, 0 0 15px #ff00ff;
+  transition: all 0.3s ease;
+}
+
+.review-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 0 20px #00ffff, 0 0 25px #ff00ff;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    background: #111;
+    flex-direction: column;
+    width: 200px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .search-bar {
+    position: static;
+    transform: none;
+    margin: 0 auto 10px auto;
+  }
+
+  .toolbar {
+    justify-content: space-between;
+  }
+}
